@@ -2,6 +2,13 @@
 
 **Muhammad Kashif** · [Portfolio](https://kashif-ai-portfolio.netlify.app) · [LinkedIn](https://www.linkedin.com/in/muhammad-kashif-928655142)
 
+## At a glance
+
+- **Question:** does a ranking model trained on biased hiring decisions copy the bias, amplify it, or hide it?
+- **Finding:** it amplifies it. Qualified group-B candidates reached the top 10 at 0.76 of group A's rate in past decisions, but only 0.26 under the trained model. Removing the group feature only reaches 0.33.
+- **Fix:** a fairness penalty in the loss restores the ratio to 0.93 and improves true ranking quality (NDCG@10 0.761 → 0.833).
+- **Lesson:** evaluating against past decisions picks the most biased model as the "best" one.
+
 ## Motivation
 
 I lead the team behind a platform that matches doctors, nurses and other clinicians with hospitals, ranked by a learned model. Matching models learn from past decisions, such as who was shortlisted or who was hired. If those decisions were biased, a model trained on them can reproduce the bias while looking accurate, because it is graded against the same biased decisions.
